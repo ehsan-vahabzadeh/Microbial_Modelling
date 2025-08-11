@@ -1,0 +1,104 @@
+[TimeLoop]
+DtInitial = 100                    # [s] initial timestep size
+TEnd = 326592000                # [s] simulation end time 
+MaxTimeStepSize = 43200          # [s] maximum timestep size
+VTK_dt = 86400 
+PostFun_dt = 0
+
+[Grid]
+LowerLeft = 0.2 0 
+UpperRight = 1000.2 30         # [m] grid dimension
+Cells = 1000 30                  # [-] number of cells in dimension
+
+[Problem]
+Name = CH4               # [-] the name of the output files
+EnableGravity = true                # Activate/deactivate gravity
+InitialTemperature = 333.15        # [K] 80 initial temperature in the reservoir
+DispersionMode = 1    # 0 = No Dispersion -- 1 = dx dispersion 
+
+[BoundaryConditions]
+CyclesDev = 1   		  # [-] number of cycles during development period
+InjectionDurationDev = 180	  # [days] injection time during development period
+IdleDurationDev = 0		  # [day] idle time during development period
+InjectionDurationOp = 90	  # [day] injection time during operational period
+ExtractionDurationOp = 90	  # [day] production time during operational period
+IdleDurationOp = 0.0	  # [day] idle time during operational period
+HydrogenInjectionConcentration = 1
+InjectionRateDev = -18.85	  # [mol.m-2.s] injection rate during development period
+InjectionRateOp = -18.85  # [mol.m-2.s] injection rate during operational period
+ProductionRate = 18.85    # [mol.m-2.s] production rate during operational period
+Well_Height = 10		  # [m] Height of the injection/withdrawal interval
+
+[SpatialParams.Reservoir]
+Material.Swr = 0.2                  # connate water saturation
+Material.Snr = 0.0                 # residual gas saturation
+Material.BrooksCoreyPcEntry = 5e3   # Brooks Corey entry pressure
+Material.BrooksCoreyLambda = 2.0    # Brooks Corey lambda
+#Material.VanGenuchtenN = 1.8416
+#Material.VanGenuchtenAlpha = 5.1e-5
+Material.PcMax = 1e7
+ReferencePorosity = 0.3
+ReferencePermeability = 4.9346165e-13
+
+[SpatialParams.Caprock]
+Material.Swr = 0.2                  # connate water saturation
+Material.Snr = 0.0                 # residual gas saturation
+Material.BrooksCoreyPcEntry = 0.0      # Brooks Corey entry pressure
+Material.BrooksCoreyLambda = 2.0    # Brooks Corey lambda
+#Material.VanGenuchtenN = 1.8416
+#Material.VanGenuchtenAlpha = 1.6e-7
+Material.PcMax = 1e8
+ReferencePorosity = 0.3
+ReferencePermeability = 4.9346165e-16
+Caprock_Height = 0.0
+
+[MG_BioCoefficients]
+EnableMG = false                    # Activate/deactivate biochemical reactions
+Ca1 = 8.3753e-8  #                       [1/s]         fitted parameter, see Hommel et al. 2015
+Ca2 = 8.5114e-7 #                        [1/s]         fitted parameter, see Hommel et al. 2015
+Cd1 = 0 #                         [1/s]         Ebigbo et al. 2010
+Dc0 = 3e-07 #                         [1/s]       Ebigo et al. 2013
+Kmue = 1e-5  #                     [1/s]         Ebigo et al. 2013
+F = 0.25 #                                [-]           Mateles 1971
+Ke = 7.7788e-3 #                            [kg/m³]       Ebigo et al. 2013 CO2
+Ks = 1.2e-5 #                              [kg/m³]       Ebigo et al. 2013 H2
+Yield = 5.3e-3 #                            [kg of mic/mol H2]           Seto and Alexander 1985
+BiofilmDensity = 10 #                   [kg/m³]       Ebigo et al. 2013
+InitialBiofilmMGContent = 0.0
+InitialBiofilmSRBContent = 0.0
+InitialBiomassFraction = 2.3562e-8
+InihibitonConstant = 100000000 #                   [kg/m³]       Kindred and Celia 1989
+
+[SRB_BioCoefficients]
+EnableSRB = false                   # Activate/deactivate SulfateReduction reactions
+SCa1 = 8.3753e-8  #                       [1/s]         fitted parameter, see Hommel et al. 2015
+SCa2 = 8.5114e-7 #                        [1/s]         fitted parameter, see Hommel et al. 2015
+SCd1 = 0 #                         [1/s]         Ebigbo et al. 2010
+SDc0 = 3e-07 #                         [1/s]       Ebigo et al. 2013
+SKmue = 1e-05  #                     [1/s]         Ebigo et al. 2013
+SF = 0.2 #                                [-]           Mateles 1971
+SKe = 9.6e-3 #                            [kg/m³]       Ebigo et al. 2013 CO2
+SKs = 5.55e-6 #                              [kg/m³]       Ebigo et al. 2013 H2
+SYield = 21.0e-3 #                            [kg of mic/mol H2]           Seto and Alexander 1985
+SBiofilmDensity = 10 #                   [kg/m³]       Ebigo et al. 2013
+SInitialBiofilmMGContent = 0.0
+SInitialBiofilmSRBContent = 0.0
+SInitialBiomassFraction = 2.3562e-8
+SInihibitonConstant = 100000000 #                   [kg/m³]       Kindred and Celia 1989
+
+[Initialization]
+PressureGWC = 75e5
+DepthGWC = -10
+
+
+[Newton]
+MaxRelativeShift = 1e-10
+MaxSteps = 6
+MaxTimeStepDivisions = 20
+
+[Assembly]
+Multithreading = true 
+
+[Vtk]
+AddVelocity = true
+

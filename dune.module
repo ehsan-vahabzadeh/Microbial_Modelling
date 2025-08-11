@@ -1,0 +1,12 @@
+################################
+# Dune module information file #
+################################
+
+# Name of the module
+Module: vahabzadeh2025a
+Version: 0.1
+Maintainer: ehsan.vahabzadehasbaghi@manchester.ac.uk
+# Required build dependencies
+Depends: dumux
+# Optional build dependencies
+#Suggests:
